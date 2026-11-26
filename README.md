@@ -3,9 +3,11 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20x86__64-blue.svg" alt="Platform" />
   <img src="https://img.shields.io/badge/Binary-Musl%20Static%20%2F%20Win32%20PE-brightgreen.svg" alt="Binary" />
+  <a href="https://rmediatech.com"><img src="https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg" alt="Sovereign Lineage: 4E428019A109578B" /></a>
+  <img src="https://img.shields.io/badge/standard-SOVEREIGN--SIBLING--01-green.svg" alt="Standard: SOVEREIGN-SIBLING-01" />
   <a href="https://github.com/rmediatech/ostium-dist/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/Release-v0.2.0-green.svg" alt="Release" /></a>
   <a href="https://rmediatech.com/downloads"><img src="https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg" alt="Downloads" /></a>
-  <a href="docs/09_OSTIUM_CRUCIBLE_EMPIRICAL_AUDIT.md"><img src="https://img.shields.io/badge/Crucible%20TDD-57%2F57%20Passed%20(100%25)-success.svg" alt="Crucible Tests" /></a>
+  <a href="docs/09_OSTIUM_CRUCIBLE_EMPIRICAL_AUDIT.md"><img src="https://img.shields.io/badge/Reality%20Crucible-57%2F57%20Passed%20(100%25)-success.svg" alt="Crucible Tests" /></a>
   <img src="https://img.shields.io/badge/Provenance-Ed25519%20Signed%20(SOVEREIGN--SIGN--01)-blueviolet.svg" alt="Signed" />
   <img src="https://img.shields.io/badge/Privacy-100%25%20Zero--Cloud%20Local%20Custody-success.svg" alt="Privacy" />
 </p>
@@ -209,6 +211,40 @@ ostium db-stats
 * [10. Scope, Limits & Target Beneficiaries](docs/10_OSTIUM_SCOPE_LIMITS_AND_BENEFICIARIES.md) — Operational boundaries, target beneficiaries (shared Wi-Fi, smart homes), and multi-OS roadmap.
 * [11. Carrier Gateway Defensive Integration](docs/11_OSTIUM_GUIDE_CARRIER_GATEWAY_DNS_AND_WIDS.md) — Carrier gateway defensive integration & high-availability dual-node sinkhole architecture.
 * [Changelog](CHANGELOG.md) — Detailed release history and feature records.
+
+---
+
+## 🤝 Universal Sovereign Sibling Bloodline (`SOVEREIGN-SIBLING-01`)
+
+Every compiled `ostium` release binary embeds the immutable Sovereign Lineage Watermark (`4E428019A109578B`) and canary token preimage. When Ostium coordinates with gateway peers (`bastion`, `phylax`, `propylea`, `vigil`, `optic`):
+
+* **Mutual Peer Station Attestation**: Sibling gateways execute a constant-time HMAC-SHA256 handshake ($\le 60$s anti-replay window), instantly whitelisting sibling MAC/IP addresses and exempting them from deauthentication defense traps.
+* **Autonomous Fleet Governance**: Governed locally and across nodes via [`sovereign-sibling`](../sovereign-sibling) and the `sibling` CLI for instant node authorization, quarantine, or revocation.
+
+---
+
+## 🧪 The Tri-Dimensional Reality Crucible (`SOVEREIGN-REALITY-3D-01`)
+
+> *"A crucible is where raw metal enters the white-hot furnace to burn away every single impurity until only pure, unbreakable gold remains."*
+
+We permanently reject superficial mocks. `ostium` is tempered across a **Tri-Dimensional Reality Crucible**:
+
+1. **Dimension 1: The Golden Path & Edge Gateway Conformance**:
+   - Sub-millisecond dual-stack station discovery (IPv4 ARP + IPv6 Multicast `ff02::1`) with $<85\text{ns}$ Radix IP trie lookups.
+   - Smooth 60 FPS terminal threat radar with interactive keyboard navigation.
+2. **Dimension 2: The Adversarial Red Crucible (Deauthentication & Rogue AP Defense)**:
+   - Evaluated against live 802.11 deauthentication burst floods, BSSID spoofing, rogue evil-twin access points, and formula injection across CSV logs.
+   - Rogue stations are neutralized at the hardware ACL threshold without collateral dropouts.
+3. **Dimension 3: Ambient Environmental Chaos & Radio Physics**:
+   - Resilient against wireless driver disconnects, low-power DTIM sleep states on mobile stations, and wall-clock drift.
+
+```bash
+# Verify cryptographic provenance canary via Aletheia
+$ aletheia scan /path/to/ostium
+
+# Verify detached OpenPGP signature
+$ gpg --verify ostium.asc ostium
+```
 
 ---
 
