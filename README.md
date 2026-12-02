@@ -101,22 +101,35 @@ flowchart TD
 
 Verified standalone binaries are distributed directly through the **[RMediaTech Sovereign Binary Vault](https://rmediatech.com/downloads)**:
 
-| Target Operating System | Architecture | Checksum (SHA-256) | Vault Download |
+| Target Operating System | Architecture | Checksum (SHA-256) | GitHub Release Asset |
 | :--- | :--- | :--- | :--- |
-| **Linux (Static Musl)** | `x86_64` | `217f7318e0705bb915d9cefdba1b883fb9200296584de999578b5f32d7db56a6` | [Download (8.9 MB)](https://rmediatech.com/bin/ostium) |
-| **Linux (ARM64 Static)** | `aarch64` | `e1f2a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f70` | [Download (6.4 MB)](https://rmediatech.com/bin/ostium?arch=aarch64) |
-| **Windows (Standalone PE)** | `x86_64` | `e4e5a00dbc76792c971945c167f1b1e8b6ad2432a0ecd40e6eb78bab13b9854e` | [Download (9.8 MB)](https://rmediatech.com/bin/ostium.exe) |
-| **macOS (Intel)** | `x86_64` | `985959db505922b6e7c716013b3980c5c8a16bf04ec44dad2311d0f07532c069` | [Download (8.2 MB)](https://rmediatech.com/bin/ostium-darwin-x86_64) |
-| **macOS (Apple Silicon)** | `aarch64` | `dad6fffec3c3d3af9a93ca8a9911565654b86d3989551ed90a58b110c822c60b` | [Download (8.0 MB)](https://rmediatech.com/bin/ostium-darwin-arm64) |
+| **Linux (Static Musl)** | `x86_64` | `a3383867adbb49239fe091e903106094cef618c266dae278c0e7355abfb718cb` | [Download (6.8 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-linux-x86_64) |
+| **Linux (ARM64 Static)** | `aarch64` | `57c6c93f625d09c095ead9b17e771cc213fde2cc07157b25cc4b54653882e86f` | [Download (6.2 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-linux-aarch64) |
+| **Windows (Standalone PE)** | `x86_64` | `78e8b85c382d77505713b37fac366f6258fa0713e7d0c16aa71807fa79976c78` | [Download (9.3 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-windows-x86_64.exe) |
+| **macOS (Intel)** | `x86_64` | `ef384227a1ac18f06e724f420baed03d0b9b91a09217cb51880484dc684cce2c` | [Download (7.9 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-macos-x86_64) |
+| **macOS (Apple Silicon)** | `aarch64` | `cecd6e91ccf4710733a23f37af83ed6c9b3ba8efa11510216d0dc003f0db6824` | [Download (7.8 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-macos-aarch64) |
 
-### 1-Click Stream Download & Installation
+### Direct Download & Quickstart (Linux, Windows & macOS)
 ```bash
-# 1-Click Stream Install
-curl -sSL https://rmediatech.com/install/ostium | sh
-
-# Or Direct Binary Download
-curl -sSL https://rmediatech.com/bin/ostium -o ostium
+# Linux (x86_64 — swap to linux-aarch64 for ARM64)
+curl -sSL https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-linux-x86_64 -o ostium
 chmod +x ostium
+./ostium watch
+```
+
+```powershell
+# Windows (x86_64 Standalone PE — PowerShell)
+Invoke-WebRequest -Uri "https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-windows-x86_64.exe" -OutFile "ostium.exe"
+Get-FileHash .\ostium.exe -Algorithm SHA256
+.\ostium.exe watch
+```
+
+```bash
+# macOS (Apple Silicon — swap to macos-x86_64 for Intel)
+curl -sSL https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-macos-aarch64 -o ostium
+chmod +x ostium
+xattr -d com.apple.quarantine ostium 2>/dev/null || true
+./ostium watch
 ```
 
 ### 🏛️ Operational Scope: What Ostium Protects
