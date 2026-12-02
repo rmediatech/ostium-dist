@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.3.0] - 2026-12-02
+
+### 🛡️ Added & Re-Architected (`SOVEREIGN-CHANGELOG-E2E-01`)
+- **Unified `sovereign-telemetry` SST & Multi-OS 5-Target Release**:
+  - Wired unified `sovereign-telemetry` SST engine into `ostium-core`, `ostium-db`, `ostium-carrier-rpc`, and `ostium-wids`.
+  - Compiled and dual-signed standalone binaries for Linux (`x86_64`, `aarch64`), Windows (`x86_64`), and macOS (`x86_64`, `aarch64`) under `4E428019A109578B`.
+
+---
+
 ## [0.1.2] - 2026-10-13
 
 ### 🛡️ Added
