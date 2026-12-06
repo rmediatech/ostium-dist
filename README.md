@@ -138,7 +138,7 @@ xattr -d com.apple.quarantine ostium 2>/dev/null || true
 - **Complementary Upstream DNS Filtering Note**: Ostium defends your physical airwaves and local network layer. For whole-network Layer 7 DNS filtering (blocking ad/telemetry domains across smart TVs and phones), Ostium operates seamlessly alongside any upstream defensive DNS sinkhole of your choice. See [Guide 11](docs/11_OSTIUM_GUIDE_CARRIER_GATEWAY_DNS_AND_WIDS.md) for how carrier routers route upstream traffic.
 
 ### Cryptographic Verification (`SOVEREIGN-SIGN-01`)
-Every release binary is accompanied by deterministic SHA-256 digests and OpenPGP detached signatures signed with the sovereign release key (`Rick Walker <rick@rmediatech.com>`, Key ID: `4E428019A109578B`):
+Every release binary is accompanied by deterministic SHA-256 digests and OpenPGP detached signatures signed with the sovereign release key (`RMediaTech LLC <rick@rmediatech.com>`, Key ID: `4E428019A109578B`):
 
 ```bash
 # 1. Import Public Key
