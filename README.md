@@ -4,7 +4,6 @@
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20x86__64-blue.svg" alt="Platform" />
   <img src="https://img.shields.io/badge/Binary-Musl%20Static%20%2F%20Win32%20PE-brightgreen.svg" alt="Binary" />
   <a href="https://rmediatech.com"><img src="https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg" alt="Sovereign Lineage: 4E428019A109578B" /></a>
-  <img src="https://img.shields.io/badge/standard-SOVEREIGN--SIBLING--01-green.svg" alt="Standard: SOVEREIGN-SIBLING-01" />
   <a href="https://github.com/rmediatech/ostium-dist/releases/tag/v0.3.0"><img src="https://img.shields.io/badge/Release-v0.3.0-green.svg" alt="Release" /></a>
   <a href="https://rmediatech.com/downloads"><img src="https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg" alt="Downloads" /></a>
   <a href="docs/09_OSTIUM_CRUCIBLE_EMPIRICAL_AUDIT.md"><img src="https://img.shields.io/badge/Reality%20Crucible-57%2F57%20Passed%20(100%25)-success.svg" alt="Crucible Tests" /></a>
@@ -227,13 +226,9 @@ ostium db-stats
 
 ---
 
-## 🤝 Universal Sovereign Sibling Bloodline (`SOVEREIGN-SIBLING-01`)
+## 🔐 Tamper-Evident Provenance & Authenticated Ingress
 
-Every compiled `ostium` release binary embeds the immutable Sovereign Lineage Watermark (`4E428019A109578B`) and canary token preimage. When Ostium coordinates with gateway peers (`bastion`, `phylax`, `propylea`, `vigil`, `optic`):
-
-* **Mutual Peer Station Attestation**: Sibling gateways execute a constant-time HMAC-SHA256 handshake ($\le 60$s anti-replay window), instantly whitelisting sibling MAC/IP addresses and exempting them from deauthentication defense traps.
-* **Autonomous Fleet Governance**: Governed locally and across nodes via [`sovereign-sibling`](../sovereign-sibling) and the `sibling` CLI for instant node authorization, quarantine, or revocation.
-
+Every release binary is built deterministically with embedded cryptographic build provenance and dual-signed (`SHA256SUMS` + OpenPGP) so operators can verify binary authenticity before execution. Service-to-service endpoints support constant-time HMAC-authenticated ingress with anti-replay protection.
 ---
 
 ## 🧪 The Tri-Dimensional Reality Crucible (`SOVEREIGN-REALITY-3D-01`)
@@ -252,7 +247,7 @@ We permanently reject superficial mocks. `ostium` is tempered across a **Tri-Dim
    - Resilient against wireless driver disconnects, low-power DTIM sleep states on mobile stations, and wall-clock drift.
 
 ```bash
-# Verify cryptographic provenance canary via Aletheia
+# Verify cryptographic release provenance
 $ aletheia scan /path/to/ostium
 
 # Verify detached OpenPGP signature
