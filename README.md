@@ -248,7 +248,7 @@ We permanently reject superficial mocks. `ostium` is tempered across a **Tri-Dim
 
 ```bash
 # Verify cryptographic release provenance
-$ aletheia scan /path/to/ostium
+$ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing
 
 # Verify detached OpenPGP signature
 $ gpg --verify ostium.asc ostium
