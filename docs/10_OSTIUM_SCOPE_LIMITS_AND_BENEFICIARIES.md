@@ -128,7 +128,7 @@ The sovereign engineering workspace actively maintains physical Linux workstatio
    - Host identity utilizes BSD `getifaddrs` and routing sockets.
    - Passive frame capture interfaces with `/dev/bpf*` and Apple's `CoreWLAN` framework.
 3. **Cross-Compilation Infrastructure**:
-   - Releases are compiled deterministically using `the build toolchain-zigbuild` and static toolchains.
+   - Releases are compiled deterministically using reproducible cross-compilation and static toolchains.
    - All cryptographic release signatures (`SOVEREIGN-SIGN-01`) and SHA-256 manifests remain identical across target platforms.
 
 ---
