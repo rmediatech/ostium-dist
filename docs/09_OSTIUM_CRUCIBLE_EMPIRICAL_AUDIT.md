@@ -1,7 +1,7 @@
 # 🛡️ 09_OSTIUM_CRUCIBLE_EMPIRICAL_AUDIT
 
-> **Standard:** `AGY-RULE-SOVEREIGN-FLAGSHIP-01` & Universal Sovereign Invariant Pillar III  
-> **Evaluation Mode:** Universal Adversarial TDD++++++++++ (POC TDD + Self-Attack Crucible)  
+> **Standard:** `Sovereign CLI Standard` & Universal Sovereign Invariant Pillar III  
+> **Evaluation Mode:** Universal Adversarial Adversarial Test Battery+++++ (POC TDD + Self-Attack Crucible)  
 > **Audit Status:** **57 OF 57 CRUCIBLE TESTS PASSED (100% GREEN • ZERO FAILURES • ZERO REGRESSIONS)**  
 > **Binary Architecture:** Standalone Static Linux (`x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`) • Standalone Win32 PE32+ (`x86_64-pc-windows-gnu`)  
 
