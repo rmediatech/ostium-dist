@@ -51,7 +51,7 @@ curl -sSL https://rmediatech.com/install/ostium | sh
 ```
 
 ### Linux (`x86_64` / `aarch64`)
-Download the verified, statically linked single Musl binary:
+Download the verified, statically linked single static Linux binary:
 
 ```bash
 # Download verified x86_64 binary

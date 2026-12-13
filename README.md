@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20x86__64-blue.svg" alt="Platform" />
-  <img src="https://img.shields.io/badge/Binary-Musl%20Static%20%2F%20Win32%20PE-brightgreen.svg" alt="Binary" />
+  <img src="https://img.shields.io/badge/Binary-Static%20Linux%20%2F%20Win32%20PE-brightgreen.svg" alt="Binary" />
   <a href="https://rmediatech.com"><img src="https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg" alt="Sovereign Lineage: 4E428019A109578B" /></a>
   <a href="https://github.com/rmediatech/ostium-dist/releases/tag/v0.3.0"><img src="https://img.shields.io/badge/Release-v0.3.0-green.svg" alt="Release" /></a>
   <a href="https://rmediatech.com/downloads"><img src="https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg" alt="Downloads" /></a>
@@ -102,7 +102,7 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 
 | Target Operating System | Architecture | Checksum (SHA-256) | GitHub Release Asset |
 | :--- | :--- | :--- | :--- |
-| **Linux (Static Musl)** | `x86_64` | `a3383867adbb49239fe091e903106094cef618c266dae278c0e7355abfb718cb` | [Download (6.8 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-linux-x86_64) |
+| **Linux (Static x86_64)** | `x86_64` | `a3383867adbb49239fe091e903106094cef618c266dae278c0e7355abfb718cb` | [Download (6.8 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-linux-x86_64) |
 | **Linux (ARM64 Static)** | `aarch64` | `57c6c93f625d09c095ead9b17e771cc213fde2cc07157b25cc4b54653882e86f` | [Download (6.2 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-linux-aarch64) |
 | **Windows (Standalone PE)** | `x86_64` | `78e8b85c382d77505713b37fac366f6258fa0713e7d0c16aa71807fa79976c78` | [Download (9.3 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-windows-x86_64.exe) |
 | **macOS (Intel)** | `x86_64` | `ef384227a1ac18f06e724f420baed03d0b9b91a09217cb51880484dc684cce2c` | [Download (7.9 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-macos-x86_64) |

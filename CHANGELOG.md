@@ -54,8 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Published comprehensive audit report in [`docs/09_OSTIUM_CRUCIBLE_EMPIRICAL_AUDIT.md`](docs/09_OSTIUM_CRUCIBLE_EMPIRICAL_AUDIT.md).
 - **Scope, Limits & Beneficiaries Specification**:
   - Published [`docs/10_OSTIUM_SCOPE_LIMITS_AND_BENEFICIARIES.md`](docs/10_OSTIUM_SCOPE_LIMITS_AND_BENEFICIARIES.md) defining operational tiers, target beneficiaries (shared Wi-Fi, smart homes), and multi-OS roadmap (Linux native, Windows, macOS testbeds).
-- **Dual-Arch Musl Static Releases**:
-  - Pre-compiled standalone static Musl binaries: `ostium-v0.1.1-linux-x86_64` (9.0 MB, Static PIE) and `ostium-v0.1.1-linux-aarch64` (6.2 MB, Static Stripped).
+- **Dual-Arch Static Linux Releases**:
+  - Pre-compiled standalone static Linux binaries: `ostium-v0.1.1-linux-x86_64` (9.0 MB, Static PIE) and `ostium-v0.1.1-linux-aarch64` (6.2 MB, Static Stripped).
   - Cryptographic verification via SHA-256 manifests and detached GPG Ed25519 signatures (`SOVEREIGN-SIGN-01`).
 
 ### 🔧 Changed
@@ -79,7 +79,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Tier 1 Universal Zero-Privilege Discovery**: Dual-stack IPv4 sweep and IPv6 all-nodes multicast ping; Linux neighbor table inspection; IEEE OUI vendor resolution.
   - **Tier 2 Wireless Intrusion Detection System (WIDS)**: Sliding-window deauthentication burst velocity accumulator; 802.11w Protected Management Frames (PMF) compliance audit; Rogue AP detection.
   - **Tier 3 Gateway Telemetry & Layer-2 ACL Ejection**: Qualcomm Atheros QSDK carrier Wi-Fi 6/6E gateway telemetry (CPU, RAM, Optical RX Power, WAN status); Remote station disassociation and hardware MAC blacklisting.
-  - **Interactive Terminal User Interface (`ostium watch`)**: Full-screen Ratatui ANSI console dashboard featuring real-time station monitor, WIDS threat radar, and one-key station ejection.
+  - **Interactive Terminal User Interface (`ostium watch`)**: Full-screen the terminal HUD ANSI console dashboard featuring real-time station monitor, WIDS threat radar, and one-key station ejection.
 - **Core Documentation**:
   - Published guides 01 through 08 covering Quickstart, Hardware Matrix, Wardrive Defense, TUI Reference, Dual-Stack Discovery, Device Naming, Self-Preservation, and Router Diversity.
 - **Cryptographic Provenance**:

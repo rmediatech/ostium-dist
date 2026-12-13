@@ -99,7 +99,7 @@ flowchart TD
     end
 ```
 
-```rust
+```text
 use async_trait::async_trait;
 
 #[async_trait]

@@ -29,7 +29,7 @@ Modern consumer routers and ISP-provided gateways operate as black boxes. They p
 ├──────────────────────────────┼─────────────────────────────────────────────────────────┤
 │ 3. Remote Engineers &        │ • Zero-trust perimeter awareness for home offices.      │
 │    Sovereign Operators       │ • Zero external cloud telemetry or third-party SDKs.    │
-│                              │ • Single static binary (Musl PIE) with zero dependencies.│
+│                              │ • Single static binary (Static Linux PIE) with zero dependencies.│
 ├──────────────────────────────┼─────────────────────────────────────────────────────────┤
 │ 4. Wireless Security         │ • Mathematical 802.11 deauthentication burst detection. │
 │    Auditors & Researchers    │ • 802.11w Protected Management Frames (PMF) auditing.   │
@@ -79,7 +79,7 @@ In accordance with sovereign software integrity, `ostium` documents its precise 
 ### Limit 3: Tier 3 Gateway Telemetry & Hardware ACL Ejection
 - **Gateway Driver Compatibility**: Hardware-level station disassociation (`ostium eject`) and hardware MAC access control list (ACL) manipulation require direct communication with the gateway's management interface.
 - **Pre-Integrated Out-of-the-Box**: Carrier Wi-Fi 6/6E QSDK gateways (Qualcomm Networking Pro architectures) are natively supported via asynchronous RPC.
-- **Closed Proprietary Consumer Mesh**: Consumer mesh routers with closed proprietary cloud backends (e.g., Google Nest Wi-Fi, Amazon eero) that do not expose local RPC, SSH, or administrative APIs cannot be commanded to disassociate stations at the hardware radio layer. For such networks, `ostium` provides clean asynchronous Rust driver traits allowing operators to connect custom OpenWrt, pfSense, OPNsense, or RouterOS scripts.
+- **Closed Proprietary Consumer Mesh**: Consumer mesh routers with closed proprietary cloud backends (e.g., Google Nest Wi-Fi, Amazon eero) that do not expose local RPC, SSH, or administrative APIs cannot be commanded to disassociate stations at the hardware radio layer. For such networks, `ostium` provides clean asynchronous native compiled driver traits allowing operators to connect custom OpenWrt, pfSense, OPNsense, or RouterOS scripts.
 - **Self-Preservation Protection**: Under no circumstances will `ostium` permit an operator to eject or blacklist their own host machine. The `HostIdentity::assert_not_self()` invariant mathematically asserts machine identity before dispatching any disassociation or ACL blacklist command.
 
 ### Limit 4: Scope of Security Inspection
@@ -97,14 +97,14 @@ While production releases (`v0.1.0`, `v0.1.1`, and `v0.1.2`) provide first-class
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │                        CROSS-PLATFORM ARCHITECTURAL TOPOLOGY                           │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
-│                       SHARED AGNOSTIC RUST CORE (100% PORTABLE)                         │
+│                       SHARED AGNOSTIC NATIVE CORE (100% PORTABLE)                         │
 │  • SQLite WAL State Machine (`ostium-db`) • Sliding Window Math (`ostium-wids`)         │
 │  • RFC 1035 UDP DNS Parser (`ostium-scout`) • IEEE OUI Classifier (`ostium-fingerprint`)│
-│  • Ratatui ANSI Command Bridge (`ostium watch`) • Alias Registry Engine                │
+│  • the terminal HUD ANSI Command Bridge (`ostium watch`) • Alias Registry Engine                │
 ├──────────────────────────┬──────────────────────────────┬──────────────────────────────┤
 │ LINUX PLATFORM (TIER 1)  │ WINDOWS PLATFORM (TIER 2)    │ MACOS PLATFORM (TIER 2)      │
 ├──────────────────────────┼──────────────────────────────┼──────────────────────────────┤
-│ • Native Musl Static PIE │ • Native Win32 Console       │ • Universal Mach-O Binary    │
+│ • Native Static Linux PIE │ • Native Win32 Console       │ • Universal Mach-O Binary    │
 │ • /proc/net/fib_trie     │ • Win32 GetAdaptersAddresses │ • getifaddrs / sysctl routing│
 │ • Netlink / AF_PACKET    │ • Windows Npcap / WinPcap    │ • BPF (Berkeley Packet Filter│
 │ • mac80211 / nl80211     │ • Native WlanAPI (NativeWifi)│ • CoreWLAN Framework         │
@@ -113,7 +113,7 @@ While production releases (`v0.1.0`, `v0.1.1`, and `v0.1.2`) provide first-class
 
 ### Why Linux Native First?
 1. **Direct Kernel Transparency**: Linux provides zero-overhead access to kernel network neighbor tables (`/proc/net/fib_trie`, `/proc/net/arp`) without proprietary driver wrappers or closed-source system calls.
-2. **Deterministic Musl Static Compilation**: Statically linked Musl binaries (`x86_64` and `aarch64`) run identically across Debian, Ubuntu, Alpine, Fedora, Arch, and custom embedded OpenWrt systems without runtime dependencies (`glibc`, dynamic linkers, or C runtime bloat).
+2. **Deterministic Static Linux Compilation**: Statically linked Static Linux binaries (`x86_64` and `aarch64`) run identically across Debian, Ubuntu, Alpine, Fedora, Arch, and custom embedded OpenWrt systems without runtime dependencies (`glibc`, dynamic linkers, or C runtime bloat).
 3. **Open 802.11 Monitor Mode Standards**: The Linux `nl80211` / `mac80211` wireless stack allows uninhibited raw frame capture for WIDS analysis.
 
 ### Multi-OS Testbed Strategy (Linux, Windows & macOS)
@@ -128,7 +128,7 @@ The sovereign engineering workspace actively maintains physical Linux workstatio
    - Host identity utilizes BSD `getifaddrs` and routing sockets.
    - Passive frame capture interfaces with `/dev/bpf*` and Apple's `CoreWLAN` framework.
 3. **Cross-Compilation Infrastructure**:
-   - Releases are compiled deterministically using `cargo-zigbuild` and static toolchains.
+   - Releases are compiled deterministically using `the build toolchain-zigbuild` and static toolchains.
    - All cryptographic release signatures (`SOVEREIGN-SIGN-01`) and SHA-256 manifests remain identical across target platforms.
 
 ---

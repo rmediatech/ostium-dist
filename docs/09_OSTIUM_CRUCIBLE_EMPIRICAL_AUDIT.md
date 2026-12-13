@@ -3,7 +3,7 @@
 > **Standard:** `AGY-RULE-SOVEREIGN-FLAGSHIP-01` & Universal Sovereign Invariant Pillar III  
 > **Evaluation Mode:** Universal Adversarial TDD++++++++++ (POC TDD + Self-Attack Crucible)  
 > **Audit Status:** **57 OF 57 CRUCIBLE TESTS PASSED (100% GREEN • ZERO FAILURES • ZERO REGRESSIONS)**  
-> **Binary Architecture:** Standalone Static Musl (`x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`) • Standalone Win32 PE32+ (`x86_64-pc-windows-gnu`)  
+> **Binary Architecture:** Standalone Static Linux (`x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`) • Standalone Win32 PE32+ (`x86_64-pc-windows-gnu`)  
 
 ---
 
@@ -31,7 +31,7 @@ flowchart TD
         B3["HostIdentity Invariant Boundary Guard"]
         B4["Zero-Panic Sanitized OUI Parser"]
         B5["Quote-Prefixing Formula Neutralizer"]
-        B6["Parameterized Rusqlite + SQLite WAL"]
+        B6["Parameterized Embedded SQLite + SQLite WAL"]
         B7["Multi-Worker WAL Lock Absorber"]
         B8["Cross-Platform PAL Sanitizer"]
         B9["Bitwise Radix Trie (&lt;85ns Lookups)"]
@@ -116,7 +116,7 @@ flowchart TD
 ### Vector VI: SQL Injection Immunity & WAL Concurrency (`adversarial_db_tests.rs`)
 * **Attack Scenario:** Hostile probes inject SQL payloads (`'; DROP TABLE stations; --`, `' OR '1'='1`) into MAC and detail fields while 8 concurrent worker threads hammer the database.
 * **Crucible Behavior:**
-  * Strict parameterized queries (`rusqlite::params!`) ensure zero string concatenation into the SQL AST.
+  * Strict parameterized queries (`embedded SQLite::params!`) ensure zero string concatenation into the SQL AST.
   * SQLite WAL mode (`PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;`) absorbs concurrent reads and writes with zero lock contention.
 * **Empirical Metric:** 400 concurrent writes across 8 threads completed in $110\,\text{ms}$; database integrity fully preserved.
 
@@ -131,7 +131,7 @@ flowchart TD
 ### Vector VIII: Cross-Platform Windows PAL Output Fuzzing (`adversarial_windows_pal_tests.rs`)
 * **Attack Scenario:** Malformed Windows command outputs (`arp -a`, `route print`, `ipconfig /all`) containing ANSI control escapes, truncated table headers, or corrupted MAC octets.
 * **Crucible Behavior:**
-  * Pure-Rust parser isolates valid MAC/IP pairs with strict regex and octet validation boundaries.
+  * Native memory-safe parser isolates valid MAC/IP pairs with strict regex and octet validation boundaries.
   * Drops invalid or corrupt entries gracefully without panic or unexpected process termination.
 * **Empirical Metric:** 100% resilient across malformed Windows command streams.
 
