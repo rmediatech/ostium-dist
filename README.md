@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20x86__64-blue.svg" alt="Platform" />
   <img src="https://img.shields.io/badge/Binary-Static%20Linux%20%2F%20Win32%20PE-brightgreen.svg" alt="Binary" />
   <a href="https://rmediatech.com"><img src="https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg" alt="Sovereign Lineage: 4E428019A109578B" /></a>
-  <a href="https://github.com/rmediatech/ostium-dist/releases/tag/v0.3.0"><img src="https://img.shields.io/badge/Release-v0.3.0-green.svg" alt="Release" /></a>
+  <a href="https://github.com/rmediatech/ostium-dist/releases/tag/v0.4.0"><img src="https://img.shields.io/badge/Release-v0.4.0-green.svg" alt="Release" /></a>
   <a href="https://rmediatech.com/downloads"><img src="https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg" alt="Downloads" /></a>
   <a href="docs/09_OSTIUM_CRUCIBLE_EMPIRICAL_AUDIT.md"><img src="https://img.shields.io/badge/Reality%20Crucible-57%2F57%20Passed%20(100%25)-success.svg" alt="Crucible Tests" /></a>
   <img src="https://img.shields.io/badge/Provenance-Ed25519%20Signed%20(SOVEREIGN--SIGN--01)-blueviolet.svg" alt="Signed" />
@@ -102,33 +102,22 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 
 | Target Operating System | Architecture | Checksum (SHA-256) | GitHub Release Asset |
 | :--- | :--- | :--- | :--- |
-| **Linux (Static x86_64)** | `x86_64` | `a3383867adbb49239fe091e903106094cef618c266dae278c0e7355abfb718cb` | [Download (6.8 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-linux-x86_64) |
-| **Linux (ARM64 Static)** | `aarch64` | `57c6c93f625d09c095ead9b17e771cc213fde2cc07157b25cc4b54653882e86f` | [Download (6.2 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-linux-aarch64) |
-| **Windows (Standalone PE)** | `x86_64` | `78e8b85c382d77505713b37fac366f6258fa0713e7d0c16aa71807fa79976c78` | [Download (9.3 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-windows-x86_64.exe) |
-| **macOS (Intel)** | `x86_64` | `ef384227a1ac18f06e724f420baed03d0b9b91a09217cb51880484dc684cce2c` | [Download (7.9 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-macos-x86_64) |
-| **macOS (Apple Silicon)** | `aarch64` | `cecd6e91ccf4710733a23f37af83ed6c9b3ba8efa11510216d0dc003f0db6824` | [Download (7.8 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-macos-aarch64) |
+| **Linux (Static x86_64)** | `x86_64` | `7bb8d463560d5306ac90e1f36f0b9515a3c38d49ed65536fad8b93976ffdc845` | [Download (11 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.4.0/ostium-0.4.0-x86_64-unknown-linux-musl) |
+| **Windows (Standalone PE)** | `x86_64` | `db28e134c3e76ad62b7d819bb0740d55bee25593a6f284e4751a45ec509ba77d` | [Download (16 MB)](https://github.com/rmediatech/ostium-dist/releases/download/v0.4.0/ostium-0.4.0-x86_64-pc-windows-gnu.exe) |
 
-### Direct Download & Quickstart (Linux, Windows & macOS)
+### Direct Download & Quickstart (Linux & Windows)
 ```bash
-# Linux (x86_64 — swap to linux-aarch64 for ARM64)
-curl -sSL https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-linux-x86_64 -o ostium
+# Linux (x86_64 Static Musl)
+curl -sSL https://github.com/rmediatech/ostium-dist/releases/download/v0.4.0/ostium-0.4.0-x86_64-unknown-linux-musl -o ostium
 chmod +x ostium
 ./ostium watch
 ```
 
 ```powershell
 # Windows (x86_64 Standalone PE — PowerShell)
-Invoke-WebRequest -Uri "https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-windows-x86_64.exe" -OutFile "ostium.exe"
+Invoke-WebRequest -Uri "https://github.com/rmediatech/ostium-dist/releases/download/v0.4.0/ostium-0.4.0-x86_64-pc-windows-gnu.exe" -OutFile "ostium.exe"
 Get-FileHash .\ostium.exe -Algorithm SHA256
 .\ostium.exe watch
-```
-
-```bash
-# macOS (Apple Silicon — swap to macos-x86_64 for Intel)
-curl -sSL https://github.com/rmediatech/ostium-dist/releases/download/v0.3.0/ostium-v0.3.0-macos-aarch64 -o ostium
-chmod +x ostium
-xattr -d com.apple.quarantine ostium 2>/dev/null || true
-./ostium watch
 ```
 
 ### 🏛️ Operational Scope: What Ostium Protects
