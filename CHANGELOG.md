@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.4.0] - 2027-01-01 (Clean-Room Hardening)
+
+### Fixed & Verified
+- **Accurate Self-Host Identification (`ostium scan`)**: Restricted Linux `/proc/net/fib_trie` parsing strictly to `/32 host LOCAL` entries so default gateways and neighboring nodes are never mislabeled as `★ THIS HOST`.
+- **Wired-Only / Headless Host PMF Accuracy (`ostium audit`, `ostium probe`)**: Hosts with zero wireless adapters now report `N/A (Wired / No Wi-Fi adapter detected)` instead of raising false-critical `802.11w PMF DISABLED` alerts.
+
 ## [0.3.0] - 2026-12-02
 
 ### 🛡️ Added & Re-Architected (`SOVEREIGN-CHANGELOG-E2E-01`)
